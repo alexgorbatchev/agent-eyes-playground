@@ -1,0 +1,14 @@
+name = "cyclade-poc"
+
+[services.web]
+command = ["bun", "src/server.ts"]
+host = "cyclade-poc"
+port = "auto"
+primary = true
+proxyLocalOrigin = true
+health = { http = "/api/health", timeout = 60000 }
+watch = ["src/"]
+
+[services.web.env]
+PORT = "{{ services.web.port }}"
+CYCLADE_HOME = ".cache/cyclade"

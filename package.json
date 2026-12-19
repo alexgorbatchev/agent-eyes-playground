@@ -1,0 +1,18 @@
+{
+  "name": "cyclade-poc",
+  "type": "module",
+  "private": true,
+  "scripts": {},
+  "devDependencies": {
+    "@types/bun": "^1.5.0",
+    "oxfmt": "^0.83.0",
+    "oxlint": "^1.98.0",
+    "ts-unused": "^5.1.0",
+    "typescript": "^7.1.2"
+  },
+  "dependencies": {
+    "@cyclade/engine": "1.1.0",
+    "@cyclade/mcp": "1.1.0",
+    "playwright-core": "1.65.2"
+  }
+}

@@ -1,0 +1,8 @@
+node_modules/
+.tmp/
+.cache/
+.state/
+dist/
+.dist/
+*.sqlite-wal
+*.sqlite-shm
