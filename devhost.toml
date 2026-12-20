@@ -1,8 +1,8 @@
-name = "cyclade-poc"
+name = "agent-eyes-playground"
 
 [services.web]
 command = ["bun", "src/server.ts"]
-host = "cyclade-poc"
+host = "agent-eyes-playground"
 port = "auto"
 primary = true
 proxyLocalOrigin = true

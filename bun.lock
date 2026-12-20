@@ -16,9 +16,6 @@
         "ts-unused": "^5.1.0",
         "typescript": "^7.1.2",
       },
-      "peerDependencies": {
-        "typescript": "^7",
-      },
     },
   },
   "packages": {

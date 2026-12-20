@@ -25,7 +25,7 @@ const server = Bun.serve({
   },
 });
 
-console.log(`cyclade-poc listening on ${server.url}`);
+console.log(`agent-eyes-playground listening on ${server.url}`);
 
 async function shutdown(): Promise<void> {
   await session.close().catch(() => undefined);

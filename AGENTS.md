@@ -1,4 +1,4 @@
-# cyclade-poc
+# agent-eyes-playground
 
 POC mode: merge directly to main; skip tests unless requested.
 
