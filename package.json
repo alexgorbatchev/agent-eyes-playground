@@ -7,7 +7,7 @@
     "@types/bun": "^1.5.0",
     "oxfmt": "^0.83.0",
     "oxlint": "^1.98.0",
-    "ts-unused": "^5.1.0",
+    "ts-unused": "github:alexgorbatchev/ts-unused#bc2dd4ea1c57c79e5e4894d939779ba009ec3228",
     "typescript": "^7.1.2"
   },
   "dependencies": {
