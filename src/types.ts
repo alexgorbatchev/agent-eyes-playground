@@ -1,21 +1,38 @@
+export type ActionTarget = number | string;
+export type ScrollDirection = "up" | "down" | "top" | "bottom";
+
 export type ActionRequest =
   | { kind: "observe" }
   | { kind: "goto"; url: string }
   | { kind: "click"; target: number | string }
-  | { kind: "type"; target: number | string; text: string; submit?: boolean }
+  | { kind: "type"; target: ActionTarget; text: string; submit?: boolean }
   | { kind: "press"; key: string }
-  | { kind: "scroll"; direction: "up" | "down" | "top" | "bottom" }
+  | { kind: "scroll"; direction: ScrollDirection }
   | { kind: "back" }
   | { kind: "reload" }
   | { kind: "viewport"; preset: "desktop" | "mobile" };
 
-export interface CommitGateEvent {
+export type ActionKind = ActionRequest["kind"];
+
+export interface IViewport {
+  width: number;
+  height: number;
+}
+
+export interface IScroll {
+  x: number;
+  y: number;
+  docWidth: number;
+  docHeight: number;
+}
+
+export interface ICommitGateEvent {
   target: string;
   url: string;
   reason: string;
 }
 
-export interface NodeSummary {
+export interface INodeSummary {
   idx: number;
   label: string;
   tag: string;
@@ -34,17 +51,17 @@ export interface NodeSummary {
   rect: [number, number, number, number];
 }
 
-export interface Observation {
+export interface IObservation {
   action: ActionRequest;
   ok: boolean;
   error: string | null;
-  commitGate: CommitGateEvent | null;
+  commitGate: ICommitGateEvent | null;
   url: string;
   title: string;
   scene: string;
   sceneConf: number;
-  viewport: { width: number; height: number };
-  scroll: { x: number; y: number; docWidth: number; docHeight: number };
+  viewport: IViewport;
+  scroll: IScroll;
   text1d: string;
   tokenEstimate: number;
   htmlBytes: number;
@@ -60,5 +77,5 @@ export interface Observation {
   captureMs: number;
   totalMs: number;
   screenshot: string;
-  nodes: NodeSummary[];
+  nodes: INodeSummary[];
 }

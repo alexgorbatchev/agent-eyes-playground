@@ -2,8 +2,6 @@ set dotenv-load := false
 
 export CYCLADE_HOME := justfile_directory() / ".cache/cyclade"
 
-sources := "src glossary/captures.mjs glossary/site/entries.js glossary/demo/record.ts"
-
 default:
     @just --list
 
@@ -21,18 +19,22 @@ run:
 serve:
     bun src/server.ts
 
+# Browse the components in Storybook
+storybook:
+    bun run storybook dev --port 6006
+
 fmt:
-    bun run oxfmt {{ sources }}
+    bun run --bun oxfmt --config oxfmt.config.ts .
 
 fmt-check:
-    bun run oxfmt --check {{ sources }}
+    bun run --bun oxfmt --config oxfmt.config.ts --check .
 
 lint:
-    bun run oxlint --deny-warnings {{ sources }}
+    bun run --bun oxlint --config oxlint.config.ts --deny-warnings .
 
 fix:
-    bun run oxlint --fix {{ sources }}
-    bun run oxfmt {{ sources }}
+    bun run --bun oxlint --config oxlint.config.ts --fix .
+    bun run --bun oxfmt --config oxfmt.config.ts .
 
 typecheck:
     bun run tsc --noEmit

@@ -1,113 +1,102 @@
 {
   "E01": {
-    "src/client/app.ts#function renderBoxes": "8879f36c2bb6",
-    "src/client/app.ts#function activate": "a23a2b8142bc"
+    "src/client/components/ElementBox.tsx#function readKindClasses": "9bf7e941a691",
+    "src/client/templates/Playground.tsx#const activate": "f4f5717ea82f"
   },
   "E02": {
-    "src/client/app.ts#function renderBoxes": "8879f36c2bb6",
-    "src/client/app.ts#function activate": "a23a2b8142bc"
+    "src/client/components/ElementBox.tsx#function readKindClasses": "9bf7e941a691",
+    "src/client/templates/Playground.tsx#const activate": "f4f5717ea82f"
   },
   "E03": {
-    "src/client/app.ts#function renderBoxes": "8879f36c2bb6"
+    "src/client/components/ElementBox.tsx#function readKindClasses": "9bf7e941a691"
   },
   "E04": {
-    "src/client/app.ts#function renderBoxes": "8879f36c2bb6"
+    "src/client/components/ElementBox.tsx#function readKindClasses": "9bf7e941a691",
+    "src/client/components/PageView.tsx#node.interactive || isShowingAll": "7499fffe2c3f"
   },
   "E05": {
-    "src/client/app.ts#function renderBoxes": "8879f36c2bb6",
-    "src/client/app.ts#function highlight": "e4d7e917be3a"
+    "src/client/components/ElementBox.tsx#data-highlighted:z-2": "3361f88532ce",
+    "src/client/templates/Playground.tsx#const highlight": "d63222cadce5"
   },
   "E06": {
-    "src/client/app.ts#function renderBoxes": "8879f36c2bb6"
+    "src/client/components/ElementBox.tsx#data-testid=\"ElementBox--handle\"": "c28da2ecf731"
   },
   "N01": {
-    "src/client/index.html#<header class=\"bar\">": "59735ba6d673"
+    "src/client/components/TopBar.tsx#<header": "72cef8f84ac4"
   },
   "N02": {
-    "src/client/index.html#<form id=\"nav\"": "79f8686f4e88",
-    "src/client/app.ts#el<HTMLFormElement>(\"nav\")": "04e94037ce0f"
+    "src/client/components/TopBar.tsx#data-testid=\"TopBar--address\"": "eaabdc391dd8",
+    "src/client/components/TopBar.tsx#const handleSubmit": "7856c40ef499"
   },
   "N03": {
-    "src/client/index.html#<div class=\"segmented\"": "f96bb5da92e7",
-    "src/client/app.ts#querySelectorAll<HTMLButtonElement>(\"[data-viewport]\").forEach": "ea0caaf3db7b"
+    "src/client/components/TopBar.tsx#data-testid=\"TopBar--viewport\"": "a9ba5c75eeb2"
   },
   "N04": {
-    "src/client/index.html#<div class=\"scroll-buttons\"": "4a091b31139f",
-    "src/client/app.ts#querySelectorAll<HTMLButtonElement>(\"[data-scroll]\").forEach": "552ac0b205d5"
+    "src/client/components/TopBar.tsx#data-testid=\"TopBar--scroll\"": "9c2336c6667c"
   },
   "P01": {
-    "src/client/index.html#<form id=\"act\"": "af59cf2215d6",
-    "src/client/app.ts#el<HTMLFormElement>(\"act\")": "00d62db5cfea"
+    "src/client/components/ActionForm.tsx#<form": "77f3cd87e14c",
+    "src/client/templates/Playground.tsx#const run = ": "0cb57f595894"
   },
   "P02": {
-    "src/client/index.html#<div id=\"alert\"": "687fd5e334db",
-    "src/client/app.ts#if (obs.commitGate) {": "59f05ab432a7",
-    "src/client/app.ts#function actionTarget": "3bae27462d34"
+    "src/client/templates/Playground.tsx#data-testid=\"Playground--notice\"": "697f735b237d",
+    "src/client/format.ts#function readNotice": "2cc6fa9df363"
   },
   "P03": {
-    "src/client/index.html#<div id=\"alert\"": "687fd5e334db",
-    "src/client/app.ts#function showAlert": "8bb0548a9807"
+    "src/client/templates/Playground.tsx#data-testid=\"Playground--notice\"": "697f735b237d",
+    "src/client/format.ts#function readNotice": "2cc6fa9df363"
   },
   "P04": {
-    "src/client/index.html#<div class=\"tabs\"": "ee580dea5bdb",
-    "src/client/app.ts#querySelectorAll<HTMLButtonElement>(\"[data-tab]\").forEach((b)": "b4c04c4ec018"
+    "src/client/components/ObservationTabs.tsx#<TabsList": "aac8c2f489d0"
   },
   "P05": {
-    "src/client/index.html#<pre id=\"tab-text\"": "81c65760b7d6",
-    "src/client/app.ts#textTab.textContent =": "6eefc89450f7"
+    "src/client/components/ObservationTabs.tsx#data-testid=\"ObservationTabs--text\"": "1c77110cc64c"
   },
   "P06": {
-    "src/client/index.html#<table class=\"nodes\">": "b3184361509c",
-    "src/client/app.ts#function renderRows": "198a0040276b"
+    "src/client/components/ElementsTable.tsx#function ElementsTable": "1b9f5d634c33"
   },
   "P07": {
-    "src/client/index.html#<input id=\"filter\"": "f4b35c8475f9",
-    "src/client/app.ts#function renderRows": "198a0040276b"
+    "src/client/components/ObservationTabs.tsx#data-testid=\"ObservationTabs--filter\"": "cfc944b22259",
+    "src/client/components/ObservationTabs.tsx#function matchesFilter": "8409b28a8508"
   },
   "P08": {
-    "src/client/index.html#<dl id=\"tab-stats\"": "26e6695392e4",
-    "src/client/app.ts#function renderStats": "bd2af294346c"
+    "src/client/components/StatsList.tsx#function readStats": "fae1e7cf488a"
   },
   "V01": {
-    "src/client/index.html#<div id=\"viewport\"": "44b94b5cf37a",
-    "src/client/app.ts#if (existing) {": "3bce5099b0e0"
+    "src/client/components/PageView.tsx#<EmptyTitle>": "71f1997654cc"
   },
   "V02": {
-    "src/client/index.html#<div id=\"viewport\"": "44b94b5cf37a",
-    "src/client/app.ts#function render(": "a73b1550fb31",
-    "src/client/app.ts#function renderBoxes": "8879f36c2bb6"
+    "src/client/components/PageView.tsx#data-testid=\"PageView--viewport\"": "9ebfeb01e26c"
   },
   "V03": {
-    "src/client/index.html#<div id=\"viewport\"": "44b94b5cf37a",
-    "src/client/app.ts#function render(": "a73b1550fb31"
+    "src/client/components/PageView.tsx#data-testid=\"PageView--viewport\"": "9ebfeb01e26c",
+    "src/client/templates/Playground.tsx#const isMobile": "44832e475d22"
   },
   "V04": {
-    "src/client/index.html#<span id=\"scene\"": "cae4867bf9e6",
-    "src/client/app.ts#sceneEl.textContent =": "c9ca6dfb3d47"
+    "src/client/components/PageView.tsx#data-testid=\"PageView--scene\"": "add10615179b"
   },
   "V05": {
-    "src/client/index.html#<span id=\"status\"": "22c7966e5f68",
-    "src/client/app.ts#function render(": "a73b1550fb31",
-    "src/client/app.ts#async function send": "26ae1ffb75ba"
+    "src/client/components/PageView.tsx#function readStatus": "7a4c0bb85d74",
+    "src/client/format.ts#function describeOutcome": "292e57b7ffea"
   },
   "V06": {
-    "src/client/index.html#<label class=\"toggle\"": "1f0f485c2cc4",
-    "src/client/app.ts#function renderBoxes": "8879f36c2bb6"
+    "src/client/components/PageView.tsx#data-testid=\"PageView--show-all\"": "d1039419b377"
   },
   "V07": {
-    "src/client/index.html#<div id=\"hover\"": "9078896ee3d1",
-    "src/client/app.ts#function describe": "e9bf6be562ff"
+    "src/client/components/PageView.tsx#data-testid=\"PageView--readout\"": "05494ea0d240",
+    "src/client/format.ts#function describeNode": "6286110d4acb"
   },
   "V08": {
-    "src/client/index.html#<div id=\"busy\"": "404956306864",
-    "src/client/app.ts#async function send": "26ae1ffb75ba"
+    "src/client/components/PageView.tsx#data-testid=\"PageView--busy\"": "6ff839dca246",
+    "src/client/templates/Playground.tsx#const act = ": "c25edf894545"
   },
   "V09": {
-    "src/client/index.html#<main class=\"layout\">": "c0d11c25fd34",
-    "src/client/styles.css#@media (max-width: 1100px)": "4e71a023d04c"
+    "src/client/templates/Playground.tsx#<main": "c8e7c2a060a0"
   },
   "shared": {
-    "src/client/styles.css": "2da87415d599",
+    "src/client/styles.css": "9e03216d922c",
+    "src/client/main.tsx": "ee0e56c32d60",
+    "bun.lock": "374775ca5439",
     "glossary/demo/shop.json": "be0ddf4d951a",
     "glossary/demo/mobile.json": "ab7f8ec98ef5",
     "glossary/demo/blocked.json": "61c8cc4d7117",

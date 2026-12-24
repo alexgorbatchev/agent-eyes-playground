@@ -5,12 +5,21 @@ POC mode: merge directly to main; skip tests unless requested.
 Interactive demo of the Cyclade-1 local web perception model (`@cyclade/engine`). A Bun server drives one headless Chromium page; the browser UI shows the live screenshot with Cyclade-1's detected elements and its Cyclade-1D text projection, and lets the user click, type, scroll and navigate through the model's element handles.
 
 ## Commands
+
 - Setup (deps, Chromium, verified model pull into `.cache/cyclade/`): `just setup`
 - Run behind devhost: `just run`; directly on `PORT`: `just serve`
 - Validate: `just check`
 - Refresh the interface glossary's pictures: `just glossary [CODE...]`
 
+## Interface
+
+- The client in `src/client/` is React with `@alexgorbatchev/shadcn`; read `node_modules/@alexgorbatchev/shadcn/llms.txt` before adding a component. Style only raw elements inside `components/` and `templates/`; the shared lint policy rejects `className` and `style` on library components.
+- Every component needs a story, tagged `!test` because the project runs no story tests. `just storybook` shows them.
+- Do not register a React Compiler plugin in `bunfig.toml`: its nested `Bun.build` hangs `Bun.serve` when `NODE_ENV=production`, which the glossary captures use.
+- Element boxes keep the light palette in both themes, because most pages under them are light.
+
 ## Notes
+
 - `CYCLADE_HOME` points at the ignored `.cache/cyclade/`; never rely on `~/.cyclade`.
 - Chromium comes from the shared Playwright cache via `playwright-core` (pinned to the workspace version); override with `CYCLADE_CHROMIUM_PATH`.
 - `onnxruntime-node`'s postinstall stays untrusted: it only fetches optional CUDA providers, and the CPU binary is bundled.

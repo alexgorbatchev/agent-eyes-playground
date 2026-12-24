@@ -1,11 +1,11 @@
 import { CycladeBrowser, type CycladePage } from "@cyclade/engine";
 import { chromium } from "playwright-core";
 
-import type { ActionRequest, CommitGateEvent, NodeSummary, Observation } from "./types.ts";
+import type { ActionRequest, ICommitGateEvent, INodeSummary, IObservation } from "./types.ts";
 
 type Outcome = Awaited<ReturnType<CycladePage["observe"]>>;
 
-interface SessionOptions {
+interface ISessionOptions {
   /** Let the page open servers on this machine. The playground itself leaves this off. */
   allowLocalhost?: boolean;
 }
@@ -21,16 +21,16 @@ export class CycladeSession {
   private browser: CycladeBrowser | null = null;
   private page: CycladePage | null = null;
   private queue: Promise<unknown> = Promise.resolve();
-  private lastCommitGate: CommitGateEvent | null = null;
-  private last: Observation | null = null;
+  private lastCommitGate: ICommitGateEvent | null = null;
+  private last: IObservation | null = null;
 
-  constructor(private readonly options: SessionOptions = {}) {}
+  constructor(private readonly options: ISessionOptions = {}) {}
 
-  current(): Observation | null {
+  current(): IObservation | null {
     return this.last;
   }
 
-  run(req: ActionRequest): Promise<Observation> {
+  run(req: ActionRequest): Promise<IObservation> {
     const task = this.queue.then(() => this.execute(req));
     this.queue = task.catch(() => undefined);
     return task;
@@ -65,7 +65,7 @@ export class CycladeSession {
     return this.page;
   }
 
-  private async execute(req: ActionRequest): Promise<Observation> {
+  private async execute(req: ActionRequest): Promise<IObservation> {
     const started = performance.now();
     this.lastCommitGate = null;
     let error: string | null = null;
@@ -129,14 +129,14 @@ export class CycladeSession {
     ok: boolean,
     error: string | null,
     totalMs: number,
-  ): Promise<Observation> {
+  ): Promise<IObservation> {
     const { world, view1d } = outcome;
     const [png, htmlBytes] = await Promise.all([
       page.screenshot(false),
       page.evaluate<number>("document.documentElement.outerHTML.length").catch(() => 0),
     ]);
 
-    const nodes: NodeSummary[] = world.nodes
+    const nodes: INodeSummary[] = world.nodes
       .filter((n) => n.atom.inViewport && n.atom.vpRect[2] > 0 && n.atom.vpRect[3] > 0)
       .map((n) => ({
         idx: n.idx,
@@ -192,7 +192,7 @@ function normalizeUrl(raw: string): string {
   return /^https?:\/\//i.test(trimmed) ? trimmed : `https://${trimmed}`;
 }
 
-function emptyObservation(req: ActionRequest, error: string): Observation {
+function emptyObservation(req: ActionRequest, error: string): IObservation {
   return {
     action: req,
     ok: false,

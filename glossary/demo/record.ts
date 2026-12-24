@@ -1,4 +1,4 @@
-import type { ActionRequest, Observation } from "../../src/types.ts";
+import type { ActionRequest, IObservation } from "../../src/types.ts";
 import { CycladeSession } from "../../src/session.ts";
 
 // Runs the real model on the made-up shop and saves what the interface receives. The captures
@@ -13,7 +13,7 @@ const shop = Bun.serve({
 });
 const session = new CycladeSession({ allowLocalhost: true });
 
-async function save(name: string, action: ActionRequest): Promise<Observation> {
+async function save(name: string, action: ActionRequest): Promise<IObservation> {
   const observation = await session.run(action);
   const text = JSON.stringify({ ...observation, ...TIMINGS }, null, 2)
     .replaceAll(shop.url.origin, SHOP_ORIGIN)

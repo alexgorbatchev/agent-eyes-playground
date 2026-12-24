@@ -1,10 +1,10 @@
-import type { ActionRequest } from "./types.ts";
+import type { ActionRequest, ActionTarget, ScrollDirection } from "./types.ts";
 
 type ParseResult = { action: ActionRequest } | { error: string };
 
 const SCROLL_DIRECTIONS = new Set(["up", "down", "top", "bottom"]);
 
-function target(value: unknown): number | string | null {
+function target(value: unknown): ActionTarget | null {
   if (typeof value === "number" && Number.isInteger(value) && value >= 0) return value;
   if (typeof value === "string" && value.trim() !== "") {
     const handle = value.trim().replace(/^@/, "");
@@ -28,9 +28,7 @@ export function parseAction(body: unknown): ParseResult {
       return { action: { kind: "goto", url: b.url } };
     case "click": {
       const t = target(b.target);
-      return t === null
-        ? { error: "click needs target" }
-        : { action: { kind: "click", target: t } };
+      return t === null ? { error: "click needs target" } : { action: { kind: "click", target: t } };
     }
     case "type": {
       const t = target(b.target);
@@ -46,7 +44,7 @@ export function parseAction(body: unknown): ParseResult {
         return { error: "scroll needs direction up|down|top|bottom" };
       }
       return {
-        action: { kind: "scroll", direction: b.direction as "up" | "down" | "top" | "bottom" },
+        action: { kind: "scroll", direction: b.direction as ScrollDirection },
       };
     case "viewport":
       if (b.preset !== "desktop" && b.preset !== "mobile") {

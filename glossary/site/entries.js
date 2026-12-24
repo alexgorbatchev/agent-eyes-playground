@@ -24,14 +24,8 @@ export const entries = [
     description:
       "The strip across the top with the product name, the address bar, the viewport switch and the scroll buttons. It is always visible and wraps onto more lines in a narrow window.",
     adjustments: [
-      [
-        "Height",
-        "One row in a wide window; it could be slimmer, or two rows with the address on its own.",
-      ],
-      [
-        "Tagline",
-        "“local web perception” stands beside the name now; it could go, to give the address more room.",
-      ],
+      ["Height", "One row in a wide window; it could be slimmer, or two rows with the address on its own."],
+      ["Tagline", "“local web perception” stands beside the name now; it could go, to give the address more room."],
     ],
     keywords: "header toolbar navbar brand title",
   },
@@ -39,12 +33,9 @@ export const entries = [
     code: "N02",
     name: "Address bar",
     description:
-      "The back and reload buttons, the field for the page's address and the blue Go button. Enter in the field works like Go, and the field follows the page when a click leads elsewhere.",
+      "The back and reload buttons, the field for the page's address and the filled Go button. Enter in the field works like Go, and the field follows the page when a click leads elsewhere.",
     adjustments: [
-      [
-        "Width",
-        "It takes all the room the other controls leave; it could stop at a comfortable reading width.",
-      ],
+      ["Width", "It takes all the room the other controls leave; it could stop at a comfortable reading width."],
       ["Buttons", "Back and reload only; it could also offer forward."],
     ],
     keywords: "url input navigation back reload refresh go omnibox",
@@ -53,10 +44,8 @@ export const entries = [
     code: "N03",
     name: "Viewport switch",
     description:
-      "The Desktop and Mobile buttons joined into one control. The chosen size is filled in blue, and switching lays the open page out again at that size.",
-    adjustments: [
-      ["Sizes", "Two fixed sizes now; it could offer a tablet, or free width and height."],
-    ],
+      "The Desktop and Mobile buttons joined into one control. The chosen size is tinted and outlined in the accent color, and switching lays the open page out again at that size.",
+    adjustments: [["Sizes", "Two fixed sizes now; it could offer a tablet, or free width and height."]],
     keywords: "segmented control device toggle phone desktop responsive",
   },
   {
@@ -74,12 +63,9 @@ export const entries = [
     code: "V01",
     name: "Empty page view",
     description:
-      "The blank frame before any page is open. The scene badge reads “no page” and the status line asks for an address.",
+      "The frame before any page is open. It says so and asks for an address, and the scene badge reads “no page”.",
     adjustments: [
-      [
-        "Guidance",
-        "The frame itself is blank and the hint is in the status line; it could hold example addresses to click.",
-      ],
+      ["Guidance", "One sentence now; it could hold example addresses to click."],
       ["Size", "A low strip now; it could already have the shape of a page."],
     ],
     keywords: "blank start initial placeholder no page welcome",
@@ -87,17 +73,13 @@ export const entries = [
   {
     code: "V02",
     name: "Page view",
-    description:
-      "The framed live screenshot of the open page, with a colored box over every element that can be used.",
+    description: "The framed live screenshot of the open page, with a colored box over every element that can be used.",
     adjustments: [
       [
         "Size",
         "It fills the column up to a largest width; it could also shrink to fit the window's height, without scrolling.",
       ],
-      [
-        "Boxes",
-        "Drawn over the page all the time; they could appear only while the pointer is over it.",
-      ],
+      ["Boxes", "Drawn over the page all the time; they could appear only while the pointer is over it."],
     ],
     keywords: "screenshot stage canvas preview browser viewport live page",
   },
@@ -107,10 +89,7 @@ export const entries = [
     description:
       "The page view while the viewport switch is on Mobile: a tall, narrow screenshot centered in the empty space.",
     adjustments: [
-      [
-        "Size",
-        "Never wider than a real phone; it could shrink until the whole screen fits the window.",
-      ],
+      ["Size", "Never wider than a real phone; it could shrink until the whole screen fits the window."],
       ["Place", "Centered now; it could stand at the left, with the element readout beside it."],
     ],
     keywords: "phone narrow portrait responsive small",
@@ -119,7 +98,7 @@ export const entries = [
     code: "V04",
     name: "Scene badge",
     description:
-      "The small pill above the page view. It names the kind of page the model thinks this is and how sure it is.",
+      "The small outlined label above the page view. It names the kind of page the model thinks this is and how sure it is.",
     adjustments: [
       ["Certainty", "Always a percentage; it could show only when the model is unsure."],
       ["Name", "The model's raw label now; it could be plain words such as “Checkout”."],
@@ -130,7 +109,7 @@ export const entries = [
     code: "V05",
     name: "Status line",
     description:
-      "The grey sentence beside the scene badge. It reports the last action, whether it worked, whether the page changed and how long it took. While an action runs, it shows only the action's name.",
+      "The grey sentence beside the scene badge. It reports the last action, whether it worked, whether the page changed and how long it took. While an action runs, it shows only the action's name, and it is empty until a page is open.",
     adjustments: [
       ["Failures", "The same grey as a success; a failure could stand out."],
       ["Timings", "Total and model time on every action; they could move to the stats list."],
@@ -152,7 +131,7 @@ export const entries = [
     code: "V07",
     name: "Element readout",
     description:
-      "The monospaced lines below the page view that describe the element under the pointer: its role, region, predicted click effect and label. Without one, they show a short hint.",
+      "The lines below the page view that describe the element under the pointer: its role, region, predicted click effect and label. Without one, they show a short hint.",
     adjustments: [
       ["Place", "Below the page view now; it could follow the pointer."],
       ["Layout", "One run of facts separated by dots; it could be a small table."],
@@ -163,16 +142,10 @@ export const entries = [
     code: "V08",
     name: "Busy veil",
     description:
-      "The pale layer and spinning ring over the page view while an action runs. It covers the boxes until the new screenshot arrives.",
+      "The layer over the page view while an action runs, with a label that names the action beside a spinning ring. It covers the boxes until the new screenshot arrives.",
     adjustments: [
-      [
-        "Cover",
-        "It pales the whole page view; it could leave the page clear and show only the ring.",
-      ],
-      [
-        "Progress",
-        "The ring only turns; it could name the step, such as loading or reading the page.",
-      ],
+      ["Cover", "It veils the whole page view; it could leave the page clear and show only the label."],
+      ["Progress", "It names the action; it could name the step, such as loading or reading the page."],
     ],
     keywords: "loading spinner overlay progress waiting",
     clip: true,
@@ -208,10 +181,7 @@ export const entries = [
     description:
       "A green box over a field that takes text. Clicking it fills in the target of the action form and moves the cursor to its text field.",
     adjustments: [
-      [
-        "Click",
-        "It only fills in the action form's target; it could let you type right in the box.",
-      ],
+      ["Click", "It only fills in the action form's target; it could let you type right in the box."],
       ["Fill", "A faint tint now; it could be an outline alone."],
     ],
     keywords: "editable input green overlay form",
@@ -242,13 +212,10 @@ export const entries = [
     code: "E05",
     name: "Highlighted box",
     description:
-      "The thicker, more strongly tinted box of the element under the pointer. Pointing at a row of the elements table highlights its box in the same way.",
+      "The thicker, more strongly tinted box of the element under the pointer. Pointing at a row of the elements table highlights its box in the same way and marks the row with a blue edge.",
     adjustments: [
       ["Fill", "Always blue, whatever the box's own color; it could keep green or red."],
-      [
-        "Match in the table",
-        "Pointing at a row marks the box, but not the other way round; it could work both ways.",
-      ],
+      ["Match in the table", "Pointing at a row marks the box, but not the other way round; it could work both ways."],
     ],
     keywords: "hover focus selected active linked row",
   },
@@ -269,7 +236,7 @@ export const entries = [
     description:
       "The row at the top of the side panel: a target such as @8, the text to type, and the Type, Type + Enter and Click buttons.",
     adjustments: [
-      ["Main button", "All three look alike; Type could stand out when the target is a field."],
+      ["Main button", "All three look alike and are joined; Type could stand out when the target is a field."],
       ["Target", "A typed number now; it could be a list of the page's elements."],
     ],
     keywords: "type submit click target controls command",
@@ -278,7 +245,7 @@ export const entries = [
     code: "P02",
     name: "Commit Gate alert",
     description:
-      "The red message under the action form after the gate stopped an action that looked irreversible. It names the element and the model's verdict.",
+      "The red message under the action form after the gate stopped an action that looked irreversible. Its title names the element, and the text below gives the model's verdict.",
     adjustments: [
       ["Length", "The whole explanation at once; it could show one line and unfold the verdict."],
       ["Next step", "It only reports; it could offer to approve the action."],
@@ -289,13 +256,10 @@ export const entries = [
     code: "P03",
     name: "Error alert",
     description:
-      "The same red message when an action fails, for example because no element has the given number. It stays until the next action succeeds.",
+      "The same red message when an action fails, for example because no element has the given number. Its title names the action. It stays until the next action succeeds.",
     adjustments: [
       ["Distinction", "It looks just like the Commit Gate alert; it could have a look of its own."],
-      [
-        "Wording",
-        "The raw technical message now; it could be a plain sentence with the details below.",
-      ],
+      ["Wording", "The raw technical message now; it could be a plain sentence with the details below."],
     ],
     keywords: "failure problem not found banner message",
   },
@@ -303,9 +267,9 @@ export const entries = [
     code: "P04",
     name: "Panel tabs",
     description:
-      "The Cyclade-1D, Elements and Stats tabs under the action form. The open tab is filled in blue.",
+      "The Cyclade-1D, Elements and Stats tabs under the action form. They share one grey strip, and the open tab stands out as a lighter segment.",
     adjustments: [
-      ["Style", "Filled buttons now; it could be a line under the open tab."],
+      ["Style", "Segments of one strip now; it could be a line under the open tab."],
       ["First tab", "Cyclade-1D opens each time; it could be the tab used last."],
     ],
     keywords: "switcher views navigation sections",
@@ -325,13 +289,10 @@ export const entries = [
     code: "P06",
     name: "Elements table",
     description:
-      "One row for each visible element, with its number, label, role with confidence, region and click effect. Clicking a row acts like clicking its box.",
+      "One row for each visible element, with its number, label, role with confidence, region and click effect. Clicking a row acts like clicking its box, and the numbers can be reached with the keyboard.",
     adjustments: [
       ["Order", "As the elements come on the page; it could sort by any column."],
-      [
-        "Row height",
-        "Long labels wrap onto a second line; they could be cut off to keep rows even.",
-      ],
+      ["Row height", "Long labels wrap onto a second line; they could be cut off to keep rows even."],
     ],
     keywords: "nodes list rows grid inspector",
   },

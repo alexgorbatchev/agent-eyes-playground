@@ -3,14 +3,25 @@ import { readFile } from "node:fs/promises";
 // The made-up shop as the real model saw it. demo/record.ts makes these files.
 const demo = async (name) => readFile(new URL(`demo/${name}.json`, import.meta.url), "utf8");
 
-const html = (text) => `src/client/index.html#${text}`;
-const code = (text) => `src/client/app.ts#${text}`;
+const part = (name) => (text) => `src/client/components/${name}.tsx#${text}`;
+const topBar = part("TopBar");
+const pageView = part("PageView");
+const elementBox = part("ElementBox");
+const actionForm = part("ActionForm");
+const tabs = part("ObservationTabs");
+const table = part("ElementsTable");
+const stats = part("StatsList");
+const playground = (text) => `src/client/templates/Playground.tsx#${text}`;
+const format = (text) => `src/client/format.ts#${text}`;
 
-const showTab = (name) => (page) => page.click(`[data-tab="${name}"]`);
-const hoverBox = (index) => (page) => page.hover(`[data-idx="${index}"]`);
+const testId = (id) => `[data-testid="${id}"]`;
+const box = (index) => `${testId("ElementBox")}[data-index="${index}"]`;
+
+const showTab = (name) => (page) => page.getByRole("tab", { name }).click();
+const hoverBox = (index) => (page) => page.hover(box(index));
 const highlightRow = async (page) => {
-  await showTab("nodes")(page);
-  await page.hover("#node-rows tr:nth-child(14)");
+  await showTab("Elements")(page);
+  await page.hover(`${testId("ElementsTable")} tbody tr:nth-child(14)`);
 };
 
 // How to photograph each entry of site/entries.js. `node refresh.mjs --help` lists the commands.
@@ -35,40 +46,26 @@ export default {
 
   shared: [
     "src/client/styles.css",
+    "src/client/main.tsx",
+    "bun.lock",
     ...["shop", "mobile", "blocked", "failed"].map((name) => `glossary/demo/${name}.json`),
   ],
 
   screens: {
     "Page open": {
       path: "/?demo=shop",
-      parts: [
-        "N01",
-        "N02",
-        "N03",
-        "N04",
-        "V02",
-        "V04",
-        "V05",
-        "V06",
-        "V07",
-        "E01",
-        "E02",
-        "E03",
-        "P01",
-        "P04",
-        "P05",
-      ],
+      parts: ["N01", "N02", "N03", "N04", "V02", "V04", "V05", "V06", "V07", "E01", "E02", "E03", "P01", "P04", "P05"],
     },
     "Elements tab, all nodes shown": {
       path: "/?demo=shop",
       prepare: async (page) => {
-        await page.check("#all-boxes");
+        await page.getByRole("checkbox", { name: "show all nodes" }).click();
         await highlightRow(page);
       },
       parts: ["V06", "V07", "E04", "E05", "E06", "P04", "P06", "P07"],
     },
-    "Stats tab": { path: "/?demo=shop", prepare: showTab("stats"), parts: ["P01", "P04", "P08"] },
-    "No page open": { path: "/", parts: ["N01", "N02", "V01", "V04", "V05", "V07"] },
+    "Stats tab": { path: "/?demo=shop", prepare: showTab("Stats"), parts: ["P01", "P04", "P08"] },
+    "No page open": { path: "/", parts: ["N01", "N02", "V01", "V04"] },
     "Stopped by the Commit Gate": { path: "/?demo=blocked", parts: ["V05", "E03", "P02"] },
     "Failed action": { path: "/?demo=failed", parts: ["V05", "P01", "P03"] },
     "Mobile page": {
@@ -78,95 +75,89 @@ export default {
     },
     "Narrow window": {
       path: "/?demo=shop",
-      viewport: { width: 1000, height: 1000 },
+      viewport: { width: 1000, height: 1200 },
       parts: ["V09"],
     },
   },
 
   captures: {
     N01: {
-      source: html('<header class="bar">'),
+      source: topBar("<header"),
       path: "/?demo=shop",
-      target: ".bar",
+      target: testId("TopBar"),
       viewport: { width: 1110, height: 800 },
       spotlight: true,
       padding: 0,
     },
     N02: {
-      source: [html('<form id="nav"'), code('el<HTMLFormElement>("nav")')],
+      source: [topBar('data-testid="TopBar--address"'), topBar("const handleSubmit")],
       path: "/?demo=shop",
-      target: "#nav",
+      target: testId("TopBar--address"),
       spotlight: true,
     },
     N03: {
-      source: [
-        html('<div class="segmented"'),
-        code('querySelectorAll<HTMLButtonElement>("[data-viewport]").forEach'),
-      ],
+      source: topBar('data-testid="TopBar--viewport"'),
       path: "/?demo=shop",
-      target: ".segmented",
+      target: testId("TopBar--viewport"),
       spotlight: true,
     },
     N04: {
-      source: [
-        html('<div class="scroll-buttons"'),
-        code('querySelectorAll<HTMLButtonElement>("[data-scroll]").forEach'),
-      ],
+      source: topBar('data-testid="TopBar--scroll"'),
       path: "/?demo=shop",
-      target: ".scroll-buttons",
+      target: testId("TopBar--scroll"),
       spotlight: true,
     },
 
     V01: {
-      source: [html('<div id="viewport"'), code("if (existing) {")],
-      target: "#viewport",
+      source: pageView("<EmptyTitle>"),
+      target: testId("PageView--viewport"),
       spotlight: true,
       viewport: { width: 1280, height: 511 },
     },
     V02: {
-      source: [html('<div id="viewport"'), code("function render("), code("function renderBoxes")],
+      source: pageView('data-testid="PageView--viewport"'),
       path: "/?demo=shop",
-      target: "#viewport",
+      target: testId("PageView--viewport"),
       spotlight: true,
     },
     V03: {
-      source: [html('<div id="viewport"'), code("function render(")],
+      source: [pageView('data-testid="PageView--viewport"'), playground("const isMobile")],
       path: "/?demo=mobile",
-      target: "#viewport",
+      target: testId("PageView--viewport"),
       spotlight: true,
       viewport: { width: 1600, height: 1000 },
     },
     V04: {
-      source: [html('<span id="scene"'), code("sceneEl.textContent =")],
+      source: pageView('data-testid="PageView--scene"'),
       path: "/?demo=shop",
-      target: "#scene",
+      target: testId("PageView--scene"),
       spotlight: true,
     },
     V05: {
-      source: [html('<span id="status"'), code("function render("), code("async function send")],
+      source: [pageView("function readStatus"), format("function describeOutcome")],
       path: "/?demo=shop",
-      target: "#status",
+      target: testId("PageView--status"),
       spotlight: true,
     },
     V06: {
-      source: [html('<label class="toggle"'), code("function renderBoxes")],
+      source: pageView('data-testid="PageView--show-all"'),
       path: "/?demo=shop",
-      target: ".toggle",
+      target: testId("PageView--show-all"),
       spotlight: true,
     },
     V07: {
-      source: [html('<div id="hover"'), code("function describe")],
+      source: [pageView('data-testid="PageView--readout"'), format("function describeNode")],
       path: "/?demo=shop",
-      target: "#hover",
+      target: testId("PageView--readout"),
       spotlight: true,
       prepare: hoverBox(21),
     },
     V08: {
-      source: [html('<div id="busy"'), code("async function send")],
+      source: [pageView('data-testid="PageView--busy"'), playground("const act = ")],
       path: "/?demo=shop",
-      target: "#viewport",
+      target: testId("PageView--viewport"),
       seconds: 1.6,
-      prepare: (page) => page.click("#reload"),
+      prepare: (page) => page.click("[aria-label=Reload]"),
       frame: (page, t) =>
         page.evaluate((ms) => {
           for (const animation of document.getAnimations()) {
@@ -176,131 +167,124 @@ export default {
         }, t * 1600),
     },
     V09: {
-      source: [html('<main class="layout">'), "src/client/styles.css#@media (max-width: 1100px)"],
+      source: playground("<main"),
       path: "/?demo=shop",
       target: "body",
-      viewport: { width: 1000, height: 1000 },
+      viewport: { width: 1000, height: 1200 },
       padding: 0,
     },
 
     E01: {
-      source: [code("function renderBoxes"), code("function activate")],
+      source: [elementBox("function readKindClasses"), playground("const activate")],
       path: "/?demo=shop",
-      target: '[data-idx="2"]',
+      target: box(2),
       spotlight: true,
       viewport: { width: 1800, height: 1100 },
     },
     E02: {
-      source: [code("function renderBoxes"), code("function activate")],
+      source: [elementBox("function readKindClasses"), playground("const activate")],
       path: "/?demo=shop",
-      target: '[data-idx="10"]',
+      target: box(10),
       spotlight: true,
       viewport: { width: 1800, height: 1100 },
     },
     E03: {
-      source: code("function renderBoxes"),
+      source: elementBox("function readKindClasses"),
       path: "/?demo=shop",
-      target: '[data-idx="21"]',
+      target: box(21),
       spotlight: true,
       viewport: { width: 1800, height: 1100 },
     },
     E04: {
-      source: code("function renderBoxes"),
+      source: [elementBox("function readKindClasses"), pageView("node.interactive || isShowingAll")],
       path: "/?demo=shop",
-      target: '[data-idx="17"]',
+      target: box(17),
       spotlight: true,
       viewport: { width: 1800, height: 1100 },
-      prepare: (page) => page.check("#all-boxes"),
+      prepare: (page) => page.getByRole("checkbox", { name: "show all nodes" }).click(),
     },
     E05: {
-      source: [code("function renderBoxes"), code("function highlight")],
+      source: [elementBox("data-highlighted:z-2"), playground("const highlight")],
       path: "/?demo=shop",
-      target: '[data-idx="13"]',
+      target: box(13),
       // No spotlight: its outline would cut through the handle tag, which always sits on this box.
       viewport: { width: 1800, height: 1100 },
       prepare: highlightRow,
     },
     E06: {
-      source: code("function renderBoxes"),
+      source: elementBox('data-testid="ElementBox--handle"'),
       path: "/?demo=shop",
-      target: ".box:is(:hover, .focused) .tag",
+      target: `${testId("ElementBox")}:is(:hover, [data-highlighted]) ${testId("ElementBox--handle")}`,
       spotlight: true,
       viewport: { width: 1800, height: 1100 },
       prepare: hoverBox(21),
     },
 
     P01: {
-      source: [html('<form id="act"'), code('el<HTMLFormElement>("act")')],
+      source: [actionForm("<form"), playground("const run = ")],
       path: "/?demo=shop",
-      target: "#act",
+      target: testId("ActionForm"),
       spotlight: true,
       prepare: async (page) => {
-        await page.fill("#target", "@8");
-        await page.fill("#text", "Rosa Lindqvist");
+        await page.fill('[placeholder="@id"]', "@8");
+        await page.fill('[placeholder="text to type"]', "Rosa Lindqvist");
         await page.evaluate(() => document.activeElement.blur());
       },
     },
     P02: {
-      source: [
-        html('<div id="alert"'),
-        code("if (obs.commitGate) {"),
-        code("function actionTarget"),
-      ],
+      source: [playground('data-testid="Playground--notice"'), format("function readNotice")],
       path: "/?demo=blocked",
-      target: "#alert",
+      target: testId("Playground--notice"),
       spotlight: true,
     },
     P03: {
-      source: [html('<div id="alert"'), code("function showAlert")],
+      source: [playground('data-testid="Playground--notice"'), format("function readNotice")],
       path: "/?demo=failed",
-      target: "#alert",
+      target: testId("Playground--notice"),
       spotlight: true,
     },
     P04: {
-      source: [
-        html('<div class="tabs"'),
-        code('querySelectorAll<HTMLButtonElement>("[data-tab]").forEach((b)'),
-      ],
+      source: tabs("<TabsList"),
       path: "/?demo=shop",
-      target: ".tabs",
+      target: testId("ObservationTabs--list"),
       spotlight: true,
     },
     P05: {
-      source: [html('<pre id="tab-text"'), code("textTab.textContent =")],
+      source: tabs('data-testid="ObservationTabs--text"'),
       path: "/?demo=shop",
-      target: "#tab-text",
+      target: testId("ObservationTabs--text"),
       spotlight: true,
       viewport: { width: 1280, height: 560 },
     },
     P06: {
-      source: [html('<table class="nodes">'), code("function renderRows")],
+      source: table("function ElementsTable"),
       path: "/?demo=shop",
-      target: ".nodes",
+      target: testId("ElementsTable"),
       spotlight: true,
       prepare: async (page) => {
-        await showTab("nodes")(page);
-        await page.fill("#filter", "top_bar");
+        await showTab("Elements")(page);
+        await page.fill("[type=search]", "top_bar");
         await page.evaluate(() => document.activeElement.blur());
       },
     },
     P07: {
-      source: [html('<input id="filter"'), code("function renderRows")],
+      source: [tabs('data-testid="ObservationTabs--filter"'), tabs("function matchesFilter")],
       path: "/?demo=shop",
-      target: "#filter",
+      target: testId("ObservationTabs--filter"),
       spotlight: true,
       prepare: async (page) => {
-        await showTab("nodes")(page);
-        await page.fill("#filter", "input");
+        await showTab("Elements")(page);
+        await page.fill("[type=search]", "input");
         await page.evaluate(() => document.activeElement.blur());
       },
     },
     P08: {
-      source: [html('<dl id="tab-stats"'), code("function renderStats")],
+      source: stats("function readStats"),
       path: "/?demo=shop",
-      target: "#tab-stats",
+      target: testId("StatsList"),
       spotlight: true,
       viewport: { width: 1280, height: 560 },
-      prepare: showTab("stats"),
+      prepare: showTab("Stats"),
     },
   },
 };
