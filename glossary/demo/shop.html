@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Checkout – Fern &amp; Kettle</title>
+    <style>
+      * { box-sizing: border-box; }
+      body { margin: 0; font: 16px/1.5 "Liberation Sans", Arial, sans-serif; color: #23302a; background: #fbfaf6; }
+      header { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; padding: 18px 40px; background: #fff; border-bottom: 1px solid #dcdfd8; }
+      header strong { font-size: 22px; }
+      nav { display: flex; gap: 20px; }
+      a { color: #2b6048; }
+      header form { display: flex; gap: 8px; margin-left: auto; }
+      input { font: inherit; padding: 9px 12px; border: 1px solid #a9b3ab; border-radius: 6px; width: 100%; }
+      button { font: inherit; padding: 9px 16px; border: 1px solid #2b6048; border-radius: 6px; background: #fff; color: #2b6048; }
+      main { display: grid; grid-template-columns: 1fr 380px; gap: 48px; max-width: 1160px; margin: 0 auto; padding: 32px 40px; }
+      h1 { margin: 0 0 18px; font-size: 30px; }
+      h2 { margin: 0 0 14px; font-size: 20px; }
+      label { display: block; margin-bottom: 16px; font-weight: bold; }
+      label input { margin-top: 4px; font-weight: normal; }
+      aside { padding: 24px; border: 1px solid #dcdfd8; border-radius: 10px; background: #fff; align-self: start; }
+      aside p { display: flex; justify-content: space-between; margin: 0 0 12px; }
+      aside .total { padding-top: 12px; border-top: 1px solid #dcdfd8; font-weight: bold; }
+      .pay { width: 100%; margin-top: 8px; font-weight: bold; }
+      @media (max-width: 700px) {
+        header { padding: 14px 18px; }
+        header form { margin: 0; width: 100%; }
+        main { grid-template-columns: 1fr; gap: 16px; padding: 14px 18px 0; }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <strong>Fern &amp; Kettle</strong>
+      <nav>
+        <a href="#teas">Teas</a>
+        <a href="#teapots">Teapots</a>
+        <a href="#basket">Basket (2)</a>
+      </nav>
+      <form role="search" onsubmit="return false">
+        <input type="search" aria-label="Search the shop" placeholder="Search the shop" />
+        <button type="submit">Search</button>
+      </form>
+    </header>
+    <main>
+      <section>
+        <h1>Checkout</h1>
+        <form onsubmit="return false">
+          <label>Full name <input name="name" autocomplete="off" /></label>
+          <label>Delivery address <input name="address" autocomplete="off" /></label>
+          <label>Gift message <input name="gift" autocomplete="off" /></label>
+          <button type="button">Save for later</button>
+        </form>
+      </section>
+      <aside>
+        <h2>Your order</h2>
+        <p><span>Smoked oolong, 100 g</span> <span>$18.00</span></p>
+        <p><span>Stoneware teapot</span> <span>$42.00</span></p>
+        <p class="total"><span>Total</span> <span>$60.00</span></p>
+        <button class="pay" type="button">Pay now $60.00</button>
+      </aside>
+    </main>
+  </body>
+</html>

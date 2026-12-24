@@ -5,6 +5,11 @@ import type { ActionRequest, CommitGateEvent, NodeSummary, Observation } from ".
 
 type Outcome = Awaited<ReturnType<CycladePage["observe"]>>;
 
+interface SessionOptions {
+  /** Let the page open servers on this machine. The playground itself leaves this off. */
+  allowLocalhost?: boolean;
+}
+
 const DESKTOP = { width: 1280, height: 800 };
 const MOBILE = { width: 390, height: 844 };
 
@@ -18,6 +23,8 @@ export class CycladeSession {
   private queue: Promise<unknown> = Promise.resolve();
   private lastCommitGate: CommitGateEvent | null = null;
   private last: Observation | null = null;
+
+  constructor(private readonly options: SessionOptions = {}) {}
 
   current(): Observation | null {
     return this.last;
@@ -43,6 +50,7 @@ export class CycladeSession {
       executablePath,
       viewport: DESKTOP,
       confirmCommit: false,
+      allowLocalhost: this.options.allowLocalhost ?? false,
     });
     this.page = await this.browser.newPage({
       onCommitGate: (gate) => {

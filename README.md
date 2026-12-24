@@ -6,3 +6,5 @@ Interactive playground for [Cyclade-1](https://huggingface.co/Cyclade-AI/cyclade
 just setup   # bun install, Chromium, verified model download
 just run     # devhost stack
 ```
+
+[`glossary/`](glossary) names and pictures every part of the interface. `just run` serves it beside the playground, on the host with `-glossary` added; `just glossary` photographs the interface again.

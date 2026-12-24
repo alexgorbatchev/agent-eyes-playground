@@ -12,3 +12,7 @@ watch = ["src/"]
 [services.web.env]
 PORT = "{{ services.web.port }}"
 CYCLADE_HOME = ".cache/cyclade"
+
+[services.glossary]
+serve = "glossary/site"
+host = "agent-eyes-playground-glossary"
