@@ -132,6 +132,11 @@ input:focus {
   display: flex;
 }
 
+.scroll-buttons {
+  display: flex;
+  gap: 6px;
+}
+
 .segmented button {
   border-radius: 0;
 }
@@ -192,6 +197,8 @@ input:focus {
 
 .viewport {
   position: relative;
+  /* Shrinking would crop the screenshot and move the boxes off their elements. */
+  flex: none;
   align-self: center;
   width: 100%;
   max-width: 1280px;
@@ -259,6 +266,7 @@ input:focus {
   color: #fff;
   padding: 2px 3px;
   border-radius: 3px 3px 0 0;
+  white-space: nowrap;
   display: none;
 }
 
@@ -294,7 +302,16 @@ input:focus {
   font-family: var(--mono);
   font-size: 12px;
   color: var(--muted);
+  white-space: pre-line;
   min-height: 3em;
+  /* Stays readable when the screenshot is taller than the window. */
+  position: sticky;
+  bottom: -12px;
+  z-index: 3;
+  box-sizing: content-box;
+  margin-top: -8px;
+  padding: 8px 0 12px;
+  background: var(--bg);
 }
 
 .panel {
