@@ -24,8 +24,14 @@ export const entries = [
     description:
       "The strip across the top with the product name, the address bar, the viewport switch and the scroll buttons. It is always visible and wraps onto more lines in a narrow window.",
     adjustments: [
-      ["Spacing", "The gaps between the three clusters and the height of the strip."],
-      ["Product name", "Its size, weight and the grey tagline beside it."],
+      [
+        "Height",
+        "One row in a wide window; it could be slimmer, or two rows with the address on its own.",
+      ],
+      [
+        "Tagline",
+        "“local web perception” stands beside the name now; it could go, to give the address more room.",
+      ],
     ],
     keywords: "header toolbar navbar brand title",
   },
@@ -35,8 +41,11 @@ export const entries = [
     description:
       "The back and reload buttons, the field for the page's address and the blue Go button. Enter in the field works like Go, and the field follows the page when a click leads elsewhere.",
     adjustments: [
-      ["Field width", "How much of the top bar the address takes."],
-      ["Button set", "Which navigation buttons stand beside the field, and their order."],
+      [
+        "Width",
+        "It takes all the room the other controls leave; it could stop at a comfortable reading width.",
+      ],
+      ["Buttons", "Back and reload only; it could also offer forward."],
     ],
     keywords: "url input navigation back reload refresh go omnibox",
   },
@@ -46,8 +55,7 @@ export const entries = [
     description:
       "The Desktop and Mobile buttons joined into one control. The chosen size is filled in blue, and switching lays the open page out again at that size.",
     adjustments: [
-      ["Sizes", "Which window sizes are offered and what they are called."],
-      ["Active color", "The fill that marks the chosen size."],
+      ["Sizes", "Two fixed sizes now; it could offer a tablet, or free width and height."],
     ],
     keywords: "segmented control device toggle phone desktop responsive",
   },
@@ -57,8 +65,8 @@ export const entries = [
     description:
       "The two arrows at the right end of the top bar. They scroll the open page up or down, not the playground itself.",
     adjustments: [
-      ["Symbols", "The arrows, or words in their place."],
-      ["Position", "Whether they stay in the top bar or move next to the page."],
+      ["Reach", "Up and down only; it could also jump to the top and bottom."],
+      ["Place", "In the top bar now; they could sit at the edge of the page view they scroll."],
     ],
     keywords: "arrows page up page down",
   },
@@ -68,8 +76,11 @@ export const entries = [
     description:
       "The blank frame before any page is open. The scene badge reads “no page” and the status line asks for an address.",
     adjustments: [
-      ["Message", "What the empty state says and where it says it."],
-      ["Frame height", "How much room the blank frame takes."],
+      [
+        "Guidance",
+        "The frame itself is blank and the hint is in the status line; it could hold example addresses to click.",
+      ],
+      ["Size", "A low strip now; it could already have the shape of a page."],
     ],
     keywords: "blank start initial placeholder no page welcome",
   },
@@ -77,10 +88,16 @@ export const entries = [
     code: "V02",
     name: "Page view",
     description:
-      "The framed live screenshot of the open page, with a colored box over every element the model found.",
+      "The framed live screenshot of the open page, with a colored box over every element that can be used.",
     adjustments: [
-      ["Largest width", "How big the screenshot may grow on a wide screen."],
-      ["Frame", "The border and rounded corners around the screenshot."],
+      [
+        "Size",
+        "It fills the column up to a largest width; it could also shrink to fit the window's height, without scrolling.",
+      ],
+      [
+        "Boxes",
+        "Drawn over the page all the time; they could appear only while the pointer is over it.",
+      ],
     ],
     keywords: "screenshot stage canvas preview browser viewport live page",
   },
@@ -90,8 +107,11 @@ export const entries = [
     description:
       "The page view while the viewport switch is on Mobile: a tall, narrow screenshot centered in the empty space.",
     adjustments: [
-      ["Width", "How large the phone-sized page is drawn."],
-      ["Alignment", "Whether it stays centered or moves to one side."],
+      [
+        "Size",
+        "Never wider than a real phone; it could shrink until the whole screen fits the window.",
+      ],
+      ["Place", "Centered now; it could stand at the left, with the element readout beside it."],
     ],
     keywords: "phone narrow portrait responsive small",
   },
@@ -101,8 +121,8 @@ export const entries = [
     description:
       "The small pill above the page view. It names the kind of page the model thinks this is and how sure it is.",
     adjustments: [
-      ["Wording", "The model's raw label, or a friendlier name."],
-      ["Confidence", "Whether the percentage shows, and when."],
+      ["Certainty", "Always a percentage; it could show only when the model is unsure."],
+      ["Name", "The model's raw label now; it could be plain words such as “Checkout”."],
     ],
     keywords: "pill chip scene type classification confidence",
   },
@@ -112,8 +132,8 @@ export const entries = [
     description:
       "The grey sentence beside the scene badge. It reports the last action, whether it worked, whether the page changed and how long it took. While an action runs, it shows only the action's name.",
     adjustments: [
-      ["Contents", "Which facts are listed, and their order."],
-      ["Emphasis", "How strongly a failure stands out from a success."],
+      ["Failures", "The same grey as a success; a failure could stand out."],
+      ["Timings", "Total and model time on every action; they could move to the stats list."],
     ],
     keywords: "result timing message last action feedback",
   },
@@ -123,8 +143,8 @@ export const entries = [
     description:
       "The checkbox at the right, above the page view. It adds passive boxes for elements that cannot be used, such as headings and prices.",
     adjustments: [
-      ["Starting state", "Whether it is ticked when the playground opens."],
-      ["Label", "What the option is called."],
+      ["Starting state", "Off whenever the playground opens; it could remember the last choice."],
+      ["Choices", "All or only usable elements; it could filter by kind, such as fields or links."],
     ],
     keywords: "toggle checkbox passive elements filter",
   },
@@ -134,8 +154,8 @@ export const entries = [
     description:
       "The monospaced lines below the page view that describe the element under the pointer: its role, region, predicted click effect and label. Without one, they show a short hint.",
     adjustments: [
-      ["Position", "Below the page view, or beside the pointer."],
-      ["Detail", "Which predictions are listed, and how certain each must be."],
+      ["Place", "Below the page view now; it could follow the pointer."],
+      ["Layout", "One run of facts separated by dots; it could be a small table."],
     ],
     keywords: "hover card tooltip details inspector caption",
   },
@@ -145,8 +165,14 @@ export const entries = [
     description:
       "The pale layer and spinning ring over the page view while an action runs. It covers the boxes until the new screenshot arrives.",
     adjustments: [
-      ["Strength", "How much of the old page shows through."],
-      ["Speed", "How fast the ring turns."],
+      [
+        "Cover",
+        "It pales the whole page view; it could leave the page clear and show only the ring.",
+      ],
+      [
+        "Progress",
+        "The ring only turns; it could name the step, such as loading or reading the page.",
+      ],
     ],
     keywords: "loading spinner overlay progress waiting",
     clip: true,
@@ -157,8 +183,11 @@ export const entries = [
     description:
       "The arrangement in a window up to 1100 pixels wide. The side panel moves below the page view, and the top bar wraps when it runs out of room.",
     adjustments: [
-      ["Breakpoint", "The window width at which the side panel moves below."],
-      ["Panel height", "How much room the side panel gets when it is below."],
+      ["Order", "The page view comes first and the side panel below; the panel could come first."],
+      [
+        "Switching point",
+        "It starts well above tablet width; the two columns could last longer with a narrower panel.",
+      ],
     ],
     keywords: "responsive narrow tablet small window mobile layout",
   },
@@ -168,8 +197,8 @@ export const entries = [
     description:
       "A blue box over an element that can be clicked, such as a link or button. Clicking it clicks the element in the real page.",
     adjustments: [
-      ["Tint", "How strongly the inside is colored."],
-      ["Outline", "The thickness and roundness of the border."],
+      ["Outline", "Always drawn; it could appear only near the pointer on a crowded page."],
+      ["Fill", "A faint tint now; it could be an outline alone, so the page stays readable."],
     ],
     keywords: "interactive bounding box link button blue overlay",
   },
@@ -179,8 +208,11 @@ export const entries = [
     description:
       "A green box over a field that takes text. Clicking it fills in the target of the action form and moves the cursor to its text field.",
     adjustments: [
-      ["Color", "The green that sets fields apart from click boxes."],
-      ["Tint", "How strongly the inside is colored."],
+      [
+        "Click",
+        "It only fills in the action form's target; it could let you type right in the box.",
+      ],
+      ["Fill", "A faint tint now; it could be an outline alone."],
     ],
     keywords: "editable input green overlay form",
   },
@@ -190,8 +222,8 @@ export const entries = [
     description:
       "A red box over an element the model expects to have a lasting effect, such as paying. Clicking it brings up the Commit Gate alert when the gate stops the action.",
     adjustments: [
-      ["Color", "The red that marks a lasting effect."],
-      ["Warning mark", "An extra sign, such as an icon, besides the color."],
+      ["Marking", "Only the color sets it apart; it could also carry a warning sign."],
+      ["Click", "The click is tried at once and the gate answers; it could ask first."],
     ],
     keywords: "danger irreversible payment red overlay commit gate",
   },
@@ -201,8 +233,8 @@ export const entries = [
     description:
       "A dashed grey box over an element that is only read, such as a price or heading. It appears while “show all nodes” is ticked.",
     adjustments: [
-      ["Dash and color", "How far these boxes recede behind the others."],
-      ["Pointer response", "Whether they react to the pointer at all."],
+      ["Pointer", "It highlights like any other box; it could stay still, since it can't be used."],
+      ["Outline", "Dashed all around; it could be a line under the text."],
     ],
     keywords: "static non-interactive dashed grey text overlay",
   },
@@ -212,8 +244,11 @@ export const entries = [
     description:
       "The thicker, more strongly tinted box of the element under the pointer. Pointing at a row of the elements table highlights its box in the same way.",
     adjustments: [
-      ["Tint", "How strongly the box fills in."],
-      ["Border", "How much thicker the outline becomes."],
+      ["Fill", "Always blue, whatever the box's own color; it could keep green or red."],
+      [
+        "Match in the table",
+        "Pointing at a row marks the box, but not the other way round; it could work both ways.",
+      ],
     ],
     keywords: "hover focus selected active linked row",
   },
@@ -223,8 +258,8 @@ export const entries = [
     description:
       "The small label on top of a highlighted box, with the element's @number and role. The number is what the action form accepts as a target.",
     adjustments: [
-      ["Contents", "The number alone, or the number and role."],
-      ["Visibility", "Only while highlighted, or on every box."],
+      ["Contents", "Number and role now; it could be the number alone."],
+      ["Showing", "Only while highlighted; it could stay on every box."],
     ],
     keywords: "id badge label number at sign role",
   },
@@ -234,8 +269,8 @@ export const entries = [
     description:
       "The row at the top of the side panel: a target such as @8, the text to type, and the Type, Type + Enter and Click buttons.",
     adjustments: [
-      ["Field widths", "How the row is shared between target, text and buttons."],
-      ["Main button", "Which of the three actions stands out."],
+      ["Main button", "All three look alike; Type could stand out when the target is a field."],
+      ["Target", "A typed number now; it could be a list of the page's elements."],
     ],
     keywords: "type submit click target controls command",
   },
@@ -245,8 +280,8 @@ export const entries = [
     description:
       "The red message under the action form after the gate stopped an action that looked irreversible. It names the element and the model's verdict.",
     adjustments: [
-      ["Length", "How much of the explanation shows at first."],
-      ["Next step", "What the message offers to do about it."],
+      ["Length", "The whole explanation at once; it could show one line and unfold the verdict."],
+      ["Next step", "It only reports; it could offer to approve the action."],
     ],
     keywords: "blocked warning payment approval safety banner",
   },
@@ -256,8 +291,11 @@ export const entries = [
     description:
       "The same red message when an action fails, for example because no element has the given number. It stays until the next action succeeds.",
     adjustments: [
-      ["Wording", "The technical message, or a plainer sentence."],
-      ["Color", "Whether errors look different from the Commit Gate alert."],
+      ["Distinction", "It looks just like the Commit Gate alert; it could have a look of its own."],
+      [
+        "Wording",
+        "The raw technical message now; it could be a plain sentence with the details below.",
+      ],
     ],
     keywords: "failure problem not found banner message",
   },
@@ -267,8 +305,8 @@ export const entries = [
     description:
       "The Cyclade-1D, Elements and Stats tabs under the action form. The open tab is filled in blue.",
     adjustments: [
-      ["Order", "Which tab comes first and opens at the start."],
-      ["Style", "Filled buttons, or a line under the open tab."],
+      ["Style", "Filled buttons now; it could be a line under the open tab."],
+      ["First tab", "Cyclade-1D opens each time; it could be the tab used last."],
     ],
     keywords: "switcher views navigation sections",
   },
@@ -278,8 +316,8 @@ export const entries = [
     description:
       "The page as compact text, the way an agent receives it instead of a screenshot. Usable elements appear in brackets with their @number.",
     adjustments: [
-      ["Text size", "How much fits without scrolling."],
-      ["Coloring", "Whether headings, numbers and commit marks get colors."],
+      ["Emphasis", "Plain text of one color; numbers and commit marks could stand out."],
+      ["Link to the page", "Not connected now; pointing at a number could highlight its box."],
     ],
     keywords: "projection transcript monospace output agent view text1d",
   },
@@ -289,8 +327,11 @@ export const entries = [
     description:
       "One row for each visible element, with its number, label, role with confidence, region and click effect. Clicking a row acts like clicking its box.",
     adjustments: [
-      ["Columns", "Which predictions get a column, and their order."],
-      ["Row height", "How closely the rows are packed."],
+      ["Order", "As the elements come on the page; it could sort by any column."],
+      [
+        "Row height",
+        "Long labels wrap onto a second line; they could be cut off to keep rows even.",
+      ],
     ],
     keywords: "nodes list rows grid inspector",
   },
@@ -300,8 +341,8 @@ export const entries = [
     description:
       "The search field above the elements table. It keeps only the rows whose number, label, role, region or effect contains the text.",
     adjustments: [
-      ["Placement", "Above the table, or beside the tabs."],
-      ["Match count", "Whether it says how many rows remain."],
+      ["Count", "It doesn't say how many rows remain; it could."],
+      ["Reach", "It narrows only the table; it could hide the other boxes on the page as well."],
     ],
     keywords: "search find query narrow",
   },
@@ -311,24 +352,9 @@ export const entries = [
     description:
       "Pairs of names and values about the last observation: address, element counts, sizes, compression and timings.",
     adjustments: [
-      ["Grouping", "One list, or separate blocks for page, size and time."],
-      ["Highlights", "Which figures stand out from the rest."],
+      ["Grouping", "One long list; it could be split into page, size and time."],
+      ["Comparison", "Only the latest action; it could show the change since the one before."],
     ],
     keywords: "metrics numbers performance compression tokens inference",
   },
 ];
-
-export function matches(entry, query, group = "") {
-  if (!entry.code.startsWith(group)) return false;
-  const { code, name, description, adjustments, keywords = "" } = entry;
-  const text = normalize(
-    [code, groups[code[0]], name, description, ...adjustments.flat(), keywords].join(" "),
-  );
-  return normalize(query)
-    .split(/\s+/)
-    .every((word) => text.includes(word));
-}
-
-function normalize(text) {
-  return text.toLowerCase().replaceAll(/[#-]/g, " ").trim();
-}

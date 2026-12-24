@@ -1,0 +1,116 @@
+{
+  "E01": {
+    "src/client/app.ts#function renderBoxes": "8879f36c2bb6",
+    "src/client/app.ts#function activate": "a23a2b8142bc"
+  },
+  "E02": {
+    "src/client/app.ts#function renderBoxes": "8879f36c2bb6",
+    "src/client/app.ts#function activate": "a23a2b8142bc"
+  },
+  "E03": {
+    "src/client/app.ts#function renderBoxes": "8879f36c2bb6"
+  },
+  "E04": {
+    "src/client/app.ts#function renderBoxes": "8879f36c2bb6"
+  },
+  "E05": {
+    "src/client/app.ts#function renderBoxes": "8879f36c2bb6",
+    "src/client/app.ts#function highlight": "e4d7e917be3a"
+  },
+  "E06": {
+    "src/client/app.ts#function renderBoxes": "8879f36c2bb6"
+  },
+  "N01": {
+    "src/client/index.html#<header class=\"bar\">": "59735ba6d673"
+  },
+  "N02": {
+    "src/client/index.html#<form id=\"nav\"": "79f8686f4e88",
+    "src/client/app.ts#el<HTMLFormElement>(\"nav\")": "04e94037ce0f"
+  },
+  "N03": {
+    "src/client/index.html#<div class=\"segmented\"": "f96bb5da92e7",
+    "src/client/app.ts#querySelectorAll<HTMLButtonElement>(\"[data-viewport]\").forEach": "ea0caaf3db7b"
+  },
+  "N04": {
+    "src/client/index.html#<div class=\"scroll-buttons\"": "4a091b31139f",
+    "src/client/app.ts#querySelectorAll<HTMLButtonElement>(\"[data-scroll]\").forEach": "552ac0b205d5"
+  },
+  "P01": {
+    "src/client/index.html#<form id=\"act\"": "af59cf2215d6",
+    "src/client/app.ts#el<HTMLFormElement>(\"act\")": "00d62db5cfea"
+  },
+  "P02": {
+    "src/client/index.html#<div id=\"alert\"": "687fd5e334db",
+    "src/client/app.ts#if (obs.commitGate) {": "59f05ab432a7",
+    "src/client/app.ts#function actionTarget": "3bae27462d34"
+  },
+  "P03": {
+    "src/client/index.html#<div id=\"alert\"": "687fd5e334db",
+    "src/client/app.ts#function showAlert": "8bb0548a9807"
+  },
+  "P04": {
+    "src/client/index.html#<div class=\"tabs\"": "ee580dea5bdb",
+    "src/client/app.ts#querySelectorAll<HTMLButtonElement>(\"[data-tab]\").forEach((b)": "b4c04c4ec018"
+  },
+  "P05": {
+    "src/client/index.html#<pre id=\"tab-text\"": "81c65760b7d6",
+    "src/client/app.ts#textTab.textContent =": "6eefc89450f7"
+  },
+  "P06": {
+    "src/client/index.html#<table class=\"nodes\">": "b3184361509c",
+    "src/client/app.ts#function renderRows": "198a0040276b"
+  },
+  "P07": {
+    "src/client/index.html#<input id=\"filter\"": "f4b35c8475f9",
+    "src/client/app.ts#function renderRows": "198a0040276b"
+  },
+  "P08": {
+    "src/client/index.html#<dl id=\"tab-stats\"": "26e6695392e4",
+    "src/client/app.ts#function renderStats": "bd2af294346c"
+  },
+  "V01": {
+    "src/client/index.html#<div id=\"viewport\"": "44b94b5cf37a",
+    "src/client/app.ts#if (existing) {": "3bce5099b0e0"
+  },
+  "V02": {
+    "src/client/index.html#<div id=\"viewport\"": "44b94b5cf37a",
+    "src/client/app.ts#function render(": "a73b1550fb31",
+    "src/client/app.ts#function renderBoxes": "8879f36c2bb6"
+  },
+  "V03": {
+    "src/client/index.html#<div id=\"viewport\"": "44b94b5cf37a",
+    "src/client/app.ts#function render(": "a73b1550fb31"
+  },
+  "V04": {
+    "src/client/index.html#<span id=\"scene\"": "cae4867bf9e6",
+    "src/client/app.ts#sceneEl.textContent =": "c9ca6dfb3d47"
+  },
+  "V05": {
+    "src/client/index.html#<span id=\"status\"": "22c7966e5f68",
+    "src/client/app.ts#function render(": "a73b1550fb31",
+    "src/client/app.ts#async function send": "26ae1ffb75ba"
+  },
+  "V06": {
+    "src/client/index.html#<label class=\"toggle\"": "1f0f485c2cc4",
+    "src/client/app.ts#function renderBoxes": "8879f36c2bb6"
+  },
+  "V07": {
+    "src/client/index.html#<div id=\"hover\"": "9078896ee3d1",
+    "src/client/app.ts#function describe": "e9bf6be562ff"
+  },
+  "V08": {
+    "src/client/index.html#<div id=\"busy\"": "404956306864",
+    "src/client/app.ts#async function send": "26ae1ffb75ba"
+  },
+  "V09": {
+    "src/client/index.html#<main class=\"layout\">": "c0d11c25fd34",
+    "src/client/styles.css#@media (max-width: 1100px)": "4e71a023d04c"
+  },
+  "shared": {
+    "src/client/styles.css": "2da87415d599",
+    "glossary/demo/shop.json": "be0ddf4d951a",
+    "glossary/demo/mobile.json": "ab7f8ec98ef5",
+    "glossary/demo/blocked.json": "61c8cc4d7117",
+    "glossary/demo/failed.json": "954dd1b41bb5"
+  }
+}
