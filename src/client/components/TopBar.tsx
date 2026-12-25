@@ -90,6 +90,9 @@ export function TopBar({ url, isMobile, isAddressFocused, onUrlChange, onAction 
           aria-label="Scroll the page"
           className="flex items-center gap-control-gap"
         >
+          <Text size="sm" tone="muted" render={<span />}>
+            Scroll
+          </Text>
           <Button
             type="button"
             variant="outline"

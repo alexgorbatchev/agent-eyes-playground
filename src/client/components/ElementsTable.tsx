@@ -39,7 +39,7 @@ export function ElementsTable({ nodes, highlightedIndex, onHighlight, onActivate
                 </Button>
               </TableCell>
               <TableCell verticalAlign="baseline" wrap>
-                {node.label || `<${node.tag.toLowerCase()}>`}
+                <div className="text-pretty">{node.label || `<${node.tag.toLowerCase()}>`}</div>
               </TableCell>
               <TableCell verticalAlign="baseline">
                 {node.role}{" "}

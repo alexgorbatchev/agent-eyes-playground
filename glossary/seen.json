@@ -22,7 +22,7 @@
     "src/client/components/ElementBox.tsx#data-testid=\"ElementBox--handle\"": "c28da2ecf731"
   },
   "N01": {
-    "src/client/components/TopBar.tsx#<header": "72cef8f84ac4"
+    "src/client/components/TopBar.tsx#<header": "abdaf685e80a"
   },
   "N02": {
     "src/client/components/TopBar.tsx#data-testid=\"TopBar--address\"": "eaabdc391dd8",
@@ -53,7 +53,7 @@
     "src/client/components/ObservationTabs.tsx#data-testid=\"ObservationTabs--text\"": "1c77110cc64c"
   },
   "P06": {
-    "src/client/components/ElementsTable.tsx#function ElementsTable": "1b9f5d634c33"
+    "src/client/components/ElementsTable.tsx#function ElementsTable": "f4e133530302"
   },
   "P07": {
     "src/client/components/ObservationTabs.tsx#data-testid=\"ObservationTabs--filter\"": "cfc944b22259",
@@ -96,7 +96,7 @@
   "shared": {
     "src/client/styles.css": "9e03216d922c",
     "src/client/main.tsx": "ee0e56c32d60",
-    "bun.lock": "374775ca5439",
+    "bun.lock": "b1eb7ae7530d",
     "glossary/demo/shop.json": "be0ddf4d951a",
     "glossary/demo/mobile.json": "ab7f8ec98ef5",
     "glossary/demo/blocked.json": "61c8cc4d7117",

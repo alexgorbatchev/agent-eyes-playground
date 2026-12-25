@@ -17,21 +17,21 @@ export const screens = [
         "code": "N02",
         "x": 243,
         "y": 10,
-        "width": 803,
+        "width": 755,
         "height": 28
       },
       {
         "code": "N03",
-        "x": 1062,
+        "x": 1014,
         "y": 10,
         "width": 134,
         "height": 28
       },
       {
         "code": "N04",
-        "x": 1202,
+        "x": 1154,
         "y": 10,
-        "width": 62,
+        "width": 110,
         "height": 28
       },
       {
@@ -223,7 +223,7 @@ export const screens = [
         "code": "N02",
         "x": 243,
         "y": 10,
-        "width": 803,
+        "width": 755,
         "height": 28
       },
       {
@@ -308,7 +308,7 @@ export const screens = [
     "parts": [
       {
         "code": "N03",
-        "x": 1062,
+        "x": 1014,
         "y": 10,
         "width": 134,
         "height": 28
