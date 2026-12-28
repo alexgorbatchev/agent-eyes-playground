@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import type { Meta, StoryObj } from "storybook-react-rsbuild";
 import { fn } from "storybook/test";
 import { Playground } from "../Playground.tsx";
 import { fixture_blocked, fixture_shop } from "./fixtures";
