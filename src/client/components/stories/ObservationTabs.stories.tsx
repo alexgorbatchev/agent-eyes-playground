@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "storybook-react-rsbuild";
+import type { Meta, StoryObj } from "@storybook/react";
 import { fn } from "storybook/test";
 import { ObservationTabs } from "../ObservationTabs.tsx";
 import { fixture_shop } from "./fixtures";

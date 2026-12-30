@@ -96,7 +96,7 @@
   "shared": {
     "src/client/styles.css": "9e03216d922c",
     "src/client/main.tsx": "ee0e56c32d60",
-    "bun.lock": "2dffb72bb888",
+    "bun.lock": "8eaa667cecb8",
     "glossary/demo/shop.json": "be0ddf4d951a",
     "glossary/demo/mobile.json": "ab7f8ec98ef5",
     "glossary/demo/blocked.json": "61c8cc4d7117",

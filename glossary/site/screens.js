@@ -15,23 +15,23 @@ export const screens = [
       },
       {
         "code": "N02",
-        "x": 243,
+        "x": 249,
         "y": 10,
-        "width": 755,
+        "width": 745,
         "height": 28
       },
       {
         "code": "N03",
-        "x": 1014,
+        "x": 1010,
         "y": 10,
-        "width": 134,
+        "width": 137,
         "height": 28
       },
       {
         "code": "N04",
-        "x": 1154,
+        "x": 1153,
         "y": 10,
-        "width": 110,
+        "width": 111,
         "height": 28
       },
       {
@@ -45,21 +45,21 @@ export const screens = [
         "code": "V04",
         "x": 16,
         "y": 61,
-        "width": 152,
+        "width": 144,
         "height": 18
       },
       {
         "code": "V05",
-        "x": 180,
+        "x": 172,
         "y": 61,
-        "width": 430,
+        "width": 435,
         "height": 17
       },
       {
         "code": "V06",
-        "x": 622,
+        "x": 619,
         "y": 62,
-        "width": 122,
+        "width": 125,
         "height": 16
       },
       {
@@ -101,7 +101,7 @@ export const screens = [
         "code": "P04",
         "x": 777,
         "y": 114,
-        "width": 217,
+        "width": 222,
         "height": 28
       },
       {
@@ -121,9 +121,9 @@ export const screens = [
     "parts": [
       {
         "code": "V06",
-        "x": 622,
+        "x": 619,
         "y": 62,
-        "width": 122,
+        "width": 125,
         "height": 16
       },
       {
@@ -158,7 +158,7 @@ export const screens = [
         "code": "P04",
         "x": 777,
         "y": 114,
-        "width": 217,
+        "width": 222,
         "height": 28
       },
       {
@@ -194,7 +194,7 @@ export const screens = [
         "code": "P04",
         "x": 777,
         "y": 114,
-        "width": 217,
+        "width": 222,
         "height": 28
       },
       {
@@ -221,9 +221,9 @@ export const screens = [
       },
       {
         "code": "N02",
-        "x": 243,
+        "x": 249,
         "y": 10,
-        "width": 755,
+        "width": 745,
         "height": 28
       },
       {
@@ -237,7 +237,7 @@ export const screens = [
         "code": "V04",
         "x": 16,
         "y": 61,
-        "width": 61,
+        "width": 58,
         "height": 18
       }
     ]
@@ -250,9 +250,9 @@ export const screens = [
     "parts": [
       {
         "code": "V05",
-        "x": 180,
+        "x": 172,
         "y": 61,
-        "width": 430,
+        "width": 435,
         "height": 17
       },
       {
@@ -279,9 +279,9 @@ export const screens = [
     "parts": [
       {
         "code": "V05",
-        "x": 180,
+        "x": 172,
         "y": 61,
-        "width": 430,
+        "width": 435,
         "height": 17
       },
       {
@@ -308,9 +308,9 @@ export const screens = [
     "parts": [
       {
         "code": "N03",
-        "x": 1014,
+        "x": 1010,
         "y": 10,
-        "width": 134,
+        "width": 137,
         "height": 28
       },
       {

@@ -21,7 +21,7 @@ serve:
 
 # Browse the components in Storybook
 storybook:
-    bun run storybook dev --port 6006
+    bun --bun run storybook dev --port 6006
 
 fmt:
     bun fmt --no-script --config oxfmt.config.ts .
